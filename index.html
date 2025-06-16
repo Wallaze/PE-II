@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Extensão II: Combate às Fake News - Unigranrio Afya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            width: 85%;
+            max-width: 1024px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        header {
+            background: #0056b3;
+            color: #fff;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            letter-spacing: 1px;
+        }
+        header p {
+            font-size: 1.3em;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+        section {
+            padding: 30px;
+            margin-bottom: 25px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        section h2 {
+            color: #0056b3;
+            border-bottom: 3px solid #0056b3;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            text-align: center;
+        }
+        h3 {
+            color: #004085;
+            margin-top: 30px;
+            margin-bottom: 18px;
+            font-size: 1.6em;
+        }
+        ul {
+            list-style: disc;
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        ol {
+            list-style: decimal;
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        a {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .authors {
+            font-style: italic;
+            margin-top: 15px;
+            text-align: center;
+            color: #eee;
+            font-size: 1.1em;
+        }
+        .chart-container {
+            width: 90%;
+            margin: 30px auto;
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        .chart-container h4 {
+            color: #004085;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+        .chart-container canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        .linkedin-post-link {
+            background-color: #e6f2ff;
+            border-left: 6px solid #0077b5;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+            font-style: italic;
+            display: block;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        .linkedin-post-link a {
+            color: #0077b5;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 35px;
+            font-size: 1em;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 0.95em;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #e9e9e9;
+            color: #333;
+            font-weight: 600;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        .definition-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .google-forms-link {
+            background-color: #f0f8ff;
+            border-left: 4px solid #4285f4; /* Google Blue */
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+            font-style: italic;
+            display: block;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .google-forms-link a {
+            color: #4285f4;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Importância da Conscientização e do Combate às Fake News</h1>
+            <p>Para Educação de Qualidade no Brasil</p>
+            <div class="authors">
+                Lázaro Kauã Rocha, Rafael Oliveira da Silva, Wallace Neri da Luz<br>
+                Análise e Desenvolvimento de Sistemas, Professor Carlos Ribeiro da Cunha.<br>
+                Universidade Unigranrio Afya - Campus Duque de Caxias
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="apresentacao">
+            <h2>1. Apresentação do Projeto Extensionista</h2>
+            <p>Este projeto tem como objetivo conscientizar e alertar os participantes sobre o impacto das Fake News na sociedade e no ambiente online, além de também demonstrar a importância de combatê-las e identificá-las. O projeto foi elaborado na Universidade Unigranrio Afya do Campus de Duque de Caxias, como parte das atividades da disciplina Projeto de Extensão II.</p>
+            <p>A intervenção foi realizada com base em um formulário educativo divulgado na rede social LinkedIn, com o objetivo de provocar reflexão crítica e estimular práticas conscientes no consumo de informações.</p>
+        </section>
+
+        <section id="o-que-sao-fake-news">
+            <h2>O que são Fake News?</h2>
+            <div class="definition-box">
+                <p><strong>Definição:</strong> As Fake News são informações falsas, imprecisas ou enviesadas. Muitas vezes, são divulgadas como notícias reais, levando pessoas mais leigas a acreditar nessas mentiras.</p>
+            </div>
+            <h3>Quais os Perigos das Fake News?</h3>
+            <ul>
+                <li>Desinformação desenfreada</li>
+                <li>Danos à reputação</li>
+                <li>Influência em processos democráticos</li>
+                <li>Riscos à saúde pública</li>
+            </ul>
+        </section>
+
+        <section id="justificativa">
+            <h2>2. Justificativa e Contextualização</h2>
+            <p>A mentira existe desde os primórdios da civilização. Com a chegada das novas tecnologias, como os smartphones, a desinformação se tornou mais perigosa. Diariamente, diversas informações são repassadas para muitas pessoas, mas nem todas são confiáveis; a desinformação também é amplamente compartilhada. Isso é extremamente perigoso, pois muitos não questionam a veracidade das informações que recebem.</p>
+            <p>A desinformação, ou "Fake News", é definida por Claire Wardle e Hossein Derakhshan, como um tipo de desinformação, que agrupam informações errôneas, desinformação e má-informação. Elas são um conjunto de informações ruins, compartilhadas via internet, principalmente em redes sociais como Facebook, Instagram e WhatsApp. No auge da pandemia de COVID-19, houve um grande aumento de Fake News, e muitas pessoas acreditaram e compartilharam informações falsas, gerando um efeito bola de neve.</p>
+            <p>Alertar sobre as Fake News é de extrema importância, pois ao compreendê-las, podemos tornar os ambientes virtuais mais seguros. Este trabalho, baseado na ODS 4 - Educação de Qualidade, visa alertar e educar a população sobre as Fake News. A escolha do tema deve-se à necessidade urgente de enfrentar a desinformação, promovendo uma reflexão crítica sobre o consumo de informações e estratégias de combate às Fake News. A pesquisa é direcionada a todos os públicos.</p>
+            <p>O projeto foi desenvolvido a partir da percepção da crescente presença de fake news nas redes sociais e como isso afeta a educação, a formação crítica e o acesso à informação confiável, especialmente no meio universitário. A escolha do tema surgiu da proximidade com a realidade dos próprios participantes, que identificaram o LinkedIn como uma rede profissional relevante e estratégica para a intervenção. A motivação veio de fatores institucionais (incentivo à produção acadêmica e formação cidadã) e interesses pessoais dos integrantes. O diagnóstico inicial mostrou que muitos estudantes usam redes sociais como fonte principal de informação sem verificar a veracidade. A situação-problema foi a falta de conscientização sobre os impactos das fake news na formação acadêmica e social dos estudantes.</p>
+        </section>
+
+        <section id="meios-propagacao">
+            <h2>Principais Meios de Propagação de Fake News</h2>
+            <ul>
+                <li><strong>Redes Sociais:</strong> WhatsApp, Instagram, TikTok e Facebook são os principais meios de compartilhamento de notícias falsas.</li>
+                <li><strong>Notícias como Iscas:</strong> Diversas notícias são criadas com o intuito de gerar visualizações e serem sensacionalistas.</li>
+                <li><strong>Compartilhamento sem Verificação:</strong> Muitas pessoas compartilham notícias, imagens e vídeos sem checar as fontes.</li>
+            </ul>
+        </section>
+
+        <section id="como-identificar">
+            <h2>Como Identificar uma Fake News?</h2>
+            <ul>
+                <li><strong>Verificar fontes:</strong> Ao ver uma notícia em um site, confira se ele tem boa reputação e é confiável.</li>
+                <li><strong>Comparar com outras fontes:</strong> Sempre busque mais de uma fonte de notícias, preferencialmente fontes confiáveis.</li>
+                <li><strong>Contexto e Data:</strong> Cuidado ao verificar uma notícia antiga, pois ela pode estar descontextualizada.</li>
+                <li><strong>Sites de Fact-Checking:</strong> Agências como a Agência Lupa verificam a veracidade das notícias.</li>
+            </ul>
+        </section>
+
+        <section id="diagnostico">
+            <h2>3. Diagnóstico e Resultados da Intervenção</h2>
+            <h3>3.1 Diagnóstico Demográfico</h3>
+            <p>A coleta de dados demográficos (idade, sexo e escolaridade) dos participantes foi realizada anonimamente via formulário online para entender o perfil do público. Abaixo, a distribuição por faixa etária, sexo e escolaridade com base nas 4 respostas válidas obtidas:</p>
+
+            <div class="chart-container">
+                <h4>Distribuição por Faixa Etária dos Participantes</h4>
+                <canvas id="idadeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h4>Distribuição por Escolaridade dos Participantes</h4>
+                <canvas id="escolaridadeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h4>Distribuição por Sexo dos Participantes</h4>
+                <canvas id="sexoChart"></canvas>
+            </div>
+
+            <h3>3.2 Diagnóstico dos Beneficiários e Local da Intervenção</h3>
+            <ul>
+                <li><strong>Beneficiários:</strong> Estudantes universitários e membros da comunidade do LinkedIn, suscetíveis à desinformação.</li>
+                <li><strong>Local da Intervenção:</strong> Online, via Google Forms e postagens no LinkedIn, para ampliar o alcance.</li>
+                <li><strong>Necessidades e Desafios:</strong> Redes sociais são cruciais na disseminação de desinformação. No Brasil, 136 milhões de pessoas usam plataformas sociais, que se tornaram terreno fértil para notícias falsas. O TSE recebeu mais de 500 alertas diários sobre fake news no segundo turno de 2022.</li>
+            </ul>
+
+            <h3>3.3 Pergunta de Conscientização: Redes Sociais e Confiabilidade</h3>
+            <p><strong>Pergunta:</strong> Quais são as redes sociais mais utilizadas pelos estudantes universitários como fonte de informação sobre temas acadêmicos e profissionais, e como avaliam a confiabilidade dessas fontes?</p>
+            <p><strong>Resposta:</strong> O LinkedIn é cada vez mais incentivado por professores para portfólios e discussões na área de Análise e Desenvolvimento de Sistemas. Mesmo no LinkedIn, a desinformação ainda encontra espaço. Outras redes como Instagram, YouTube e WhatsApp são usadas, mas são mais propensas a fake news.</p>
+            <div class="chart-container">
+                <h4>Meios de Propagação de Fake News Indicados pelos Participantes</h4>
+                <canvas id="propagacaoChart"></canvas>
+            </div>
+            <p>Além disso, <span class="highlight">todos os 4 participantes</span> definiram Fake News como "Informações errôneas ou que desinformam" e concordam que o principal perigo é "Porque ao compartilhar, contribuímos para a desinformação". Todos afirmaram que devemos "Procurar fontes confiáveis, principalmente. Verificar a veracidade das informações".</p>
+        </section>
+
+        <section id="problema">
+            <h2>4. Problema de Investigação</h2>
+            <p>A principal problemática é a falta de conscientização da população sobre as causas e impactos das Fake News, bem como a carência de iniciativas para combatê-las. Este projeto ensina conceitos práticos de como combater e identificar Fake News, e como procurar fontes seguras, tornando o ambiente online mais seguro.</p>
+        </section>
+
+        <section id="objetivos">
+            <h2>5. Objetivos do Projeto Extensionista</h2>
+            <h3>5.1 Objetivo Geral</h3>
+            <p>Conscientizar e alertar os participantes sobre o impacto das Fake News na sociedade e no ambiente online, e demonstrar formas de combatê-las e identificá-las. O formulário online permitiu coletar dados e avaliar o nível de conhecimento. Após, uma explicação com boas fontes e práticas para consumo de informações foi fornecida, visando um ambiente online mais seguro.</p>
+
+            <h3>5.2 Objetivos Específicos</h3>
+            <ol>
+                <li>Aplicar um formulário online para avaliar o nível de conhecimento sobre fake news.</li>
+                <li>Apresentar conceitos básicos de desinformação e estratégias de combate.</li>
+                <li>Estimular o uso consciente das redes sociais, especialmente o LinkedIn.</li>
+                <li>Atingir ao menos 7 pessoas com a publicação do post de divulgação.</li>
+                <li>Obter no mínimo 5 respostas no formulário e 3 interações no post.</li>
+                <li>Conscientizar pelo menos 75% dos participantes sobre os riscos das fake news.</li>
+            </ol>
+        </section>
+
+        <section id="metodologia">
+            <h2>6. Metodologia</h2>
+            <p>A intervenção utilizou um formulário online via Google Forms e um post no LinkedIn com o link do formulário. O post, feito por cada integrante, visou conscientizar sobre as Fake News e a importância de combatê-las.</p>
+            <p>O formulário continha um questionário para avaliar o conhecimento dos participantes, coletar resultados e analisar a porcentagem de acerto, idade e sexo. Esta intervenção permitiu obter resultados importantes para a análise e beneficiou os participantes ao ensiná-los a se proteger, combater e procurar informações de fontes confiáveis.</p>
+            <div class="linkedin-post-link">
+                Acesse o post do LinkedIn para o projeto: <a href="https://www.linkedin.com/posts/lazarokaua_fakenews-pesquisaacadaeamica-desinformaaexaeto-activity-7329929156111028224-srRq?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADrU9wMBW6Ms5_kyQmq_DxqU7I8ictmxggM" target="_blank">Post do LinkedIn</a>
+            </div>
+        </section>
+
+        <section id="resultados-alcancados">
+            <h2>7. Resultados Alcançados</h2>
+            <p>O projeto alcançou diretamente <span class="highlight">4 participantes</span>, que responderam integralmente ao formulário, e indiretamente engajou ao menos <span class="highlight">12 pessoas nas redes sociais</span>, contabilizando:</p>
+            <ul>
+                <li><span class="highlight">9 reações</span> na postagem de divulgação feita no LinkedIn.</li>
+                <li><span class="highlight">1 comentário</span> na postagem.</li>
+                <li><span class="highlight">2 compartilhamentos</span> da postagem.</li>
+                <li><span class="highlight">Média de acertos nas questões: 7,75 pontos (em 10)</span>, demonstrando boa compreensão do tema pelos respondentes.</li>
+            </ul>
+            <p>Entre os objetivos específicos, os seguintes foram atingidos:</p>
+            <ul>
+                <li><strong>Aplicação do formulário online:</strong> concluída com 4 respostas.</li>
+                <li><strong>Engajamento no LinkedIn:</strong> postagem alcançou a meta de alcance e interações.</li>
+                <li><strong>Pontuação média superior a 50%:</strong> alcançada com média de 7,75.</li>
+                <li><strong>Conscientização dos participantes:</strong> todos demonstraram compreensão do tema.</li>
+            </ul>
+            <p>Mesmo com um número reduzido de participantes, os dados obtidos validam o potencial pedagógico da intervenção. A atividade provocou reflexão crítica, promoveu boas práticas digitais e permitiu a aplicação concreta de conteúdos teóricos do curso em um contexto social real.</p>
+        </section>
+
+        <section id="experiencia-individual">
+            <h2>8. Experiência Extensionista Discente Individual</h2>
+            <p>A prática extensionista proporcionou uma oportunidade de refletir criticamente sobre a desinformação em um cenário social complexo. A elaboração de perguntas introdutórias acessíveis e respeitosas foi um desafio importante. A experiência em grupo foi produtiva, com leitura conjunta de referências e debates. A principal dificuldade foi o tempo limitado, mas um trabalho relevante foi realizado.</p>
+
+            <h3>Resultados desenvolvidos e autoavaliação</h3>
+            <p>O principal produto foi o formulário educativo e a publicação no LinkedIn com material visual. Os resultados foram significativos. A contribuição individual foi essencial na redação das perguntas, prezando por linguagem acessível e eficaz. Para projetos futuros, recomenda-se um cronograma mais espaçoso.</p>
+
+            <h3>Relação com o curso de graduação</h3>
+            <p>O projeto permitiu aplicar conhecimentos de planejamento, organização e gestão de projetos, alinhados às disciplinas de Análise e Desenvolvimento de Sistemas. Foi uma experiência que traduziu a teoria em uma ação concreta e significativa.</p>
+
+            <h3>Contribuição para a formação profissional</h3>
+            <p>A extensão ajudou a desenvolver habilidades de trabalho em equipe, escuta ativa e produção de conteúdo com propósito social. Foi valioso por ser uma experiência colaborativa em um curso EAD. Também permitiu refletir sobre o comportamento da população em relação às informações digitais e o papel da tecnologia, ampliando a visão sobre o profissional de tecnologia na sociedade atual.</p>
+        </section>
+
+        <section id="cronograma">
+            <h2>Cronograma</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ação</th>
+                        <th>Data</th>
+                        <th>Horário</th>
+                        <th>Local</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Post no LinkedIn</td>
+                        <td>18/05/2025</td>
+                        <td>15:00</td>
+                        <td>LinkedIn</td>
+                    </tr>
+                    <tr>
+                        <td>Formulário online sobre as Fake News</td>
+                        <td>18/05/2025</td>
+                        <td>15:00</td>
+                        <td>Google Forms</td>
+                    </tr>
+                    <tr>
+                        <td>Coleta do formulário</td>
+                        <td>25/05/2025</td>
+                        <td>16:40</td>
+                        <td>Google Forms</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contato">
+            <h2>Sugestões, Dúvidas e Feedback</h2>
+            <p>Sua opinião é muito importante para nós! Utilize o formulário abaixo para enviar suas sugestões, tirar dúvidas ou compartilhar qualquer feedback sobre o nosso projeto 'Importância da Conscientização e do Combate às Fake News para Educação de Qualidade no Brasil'. Agradecemos sua colaboração!</p>
+            <div class="google-forms-link">
+                Acesse nosso formulário de Sugestões e Dúvidas: <a href="https://forms.gle/EXyodyCmnQCWju9J6" target="_blank">Formulário de Feedback</a>
+            </div>
+        </section>
+
+        <section id="referencias">
+            <h2>Referências</h2>
+            <ul>
+                <li>ONU Brasil. Objetivo de Desenvolvimento Sustentável 4: Educação de Qualidade. Nações Unidas Brasil, 2025. Disponível em: <a href="https://brasil.un.org/pt-br/sdgs/4" target="_blank">https://brasil.un.org/pt-br/sdgs/4</a>. Acesso em: 26 fev. 2025.</li>
+                <li>WARDLE, Claire; DERAKHSHAN, Hossein. Information Disorder: Toward an Interdisciplinary Framework for Research and Policymaking. Council of Europe, 2017. Disponível em: <a href="https://edoc.coe.int/en/media/7495-information-disorder-toward-an-interdisciplinary-framework-for-research-and-policy-making.html" target="_blank">https://edoc.coe.int/en/media/7495-information-disorder-toward-an-interdisciplinary-framework-for-research-and-policy-making.html</a>. Acesso em: 26 fev. 2025.</li>
+                <li>NÓBREGA, Liz. Desinformação ou Fake News? Entenda a diferença entre os termos. Desinformante, 2021. Disponível em: <a href="https://desinformante.com.br/desinformacao-ou-fake-news/" target="_blank">https://desinformante.com.br/desinformacao-ou-fake-news/</a>. Acesso em: 28 fev. 2025.</li>
+                <li>Tribunal Regional Eleitoral de Goiás (TRE-GO). Fake News x Desinformação: entenda qual é a diferença entre os termos. Tribunal Regional Eleitoral de Goiás, 2023. Disponível em: <a href="https://www.tre-go.jus.br/comunicacao/noticias/2023/Agosto/fake-news-x-desinformacao-entenda-qual-e-a-diferenca-entre-os-termos" target="_blank">https://www.tre-go.jus.br/comunicacao/noticias/2023/Agosto/fake-news-x-desinformacao-entenda-qual-e-a-diferenca-entre-os-termos</a>. Acesso em: 28 fev. 2025.</li>
+                <li>G1. Mais de 70% dos brasileiros com internet já acreditaram em uma fake news sobre coronavírus. G1, 2020. Disponível em: <a href="https://g1.globo.com/fantastico/noticia/2020/05/03/mais-de-70percent-dos-brasileiros-com-internet-ja-acreditaram-em-uma-fake-news-sobre-coronaviru
+s.ghtml" target="_blank">https://g1.globo.com/fantastico/noticia/2020/05/03/mais-de-70percent-dos-brasileiros-com-internet-ja-acreditaram-em-uma-fake-news-sobre-coronaviru
+s.ghtml</a>. Acesso em: 28 fev. 2025.</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Projeto de Extensão II - Unigranrio Afya. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Dados da planilha image_e468c5.png e relato final
+        const idadeData = {
+            '18 a 24 anos': 2,
+            '25 a 34 anos': 1,
+            'Mais de 35 anos': 1
+        };
+
+        const escolaridadeData = {
+            'Ensino Superior Incompleto': 3,
+            'Ensino Médio Completo': 1
+        };
+
+        const sexoData = {
+            'Masculino': 3,
+            'Feminino': 1
+        };
+
+        const propagacaoData = {
+            'Redes Sociais': 3,
+            'Sites': 1
+        };
+
+        // Gráfico de Idade
+        const ctxIdade = document.getElementById('idadeChart').getContext('2d');
+        new Chart(ctxIdade, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(idadeData),
+                datasets: [{
+                    label: 'Número de Participantes',
+                    data: Object.values(idadeData),
+                    backgroundColor: ['#0077cc', '#0099e6', '#33b5e5'],
+                    borderColor: ['#0056b3', '#0077b5', '#228dbe'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: false,
+                        text: 'Distribuição por Faixa Etária dos Participantes'
+                    },
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Escolaridade
+        const ctxEscolaridade = document.getElementById('escolaridadeChart').getContext('2d');
+        new Chart(ctxEscolaridade, {
+            type: 'pie',
+            data: {
+                labels: Object.keys(escolaridadeData),
+                datasets: [{
+                    label: 'Número de Participantes',
+                    data: Object.values(escolaridadeData),
+                    backgroundColor: ['#4CAF50', '#8BC34A'],
+                    borderColor: ['#388E3C', '#689F38'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: false,
+                        text: 'Distribuição por Escolaridade dos Participantes'
+                    },
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Sexo
+        const ctxSexo = document.getElementById('sexoChart').getContext('2d');
+        new Chart(ctxSexo, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(sexoData),
+                datasets: [{
+                    label: 'Número de Participantes',
+                    data: Object.values(sexoData),
+                    backgroundColor: ['#FFC107', '#FF9800'],
+                    borderColor: ['#FFA000', '#F57C00'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: false,
+                        text: 'Distribuição por Sexo dos Participantes'
+                    },
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Meios de Propagação
+        const ctxPropagacao = document.getElementById('propagacaoChart').getContext('2d');
+        new Chart(ctxPropagacao, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(propagacaoData),
+                datasets: [{
+                    label: 'Número de Respostas',
+                    data: Object.values(propagacaoData),
+                    backgroundColor: ['#e53935', '#d81b60'],
+                    borderColor: ['#c62828', '#ad1457'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: false,
+                        text: 'Meios de Propagação de Fake News Indicados pelos Participantes'
+                    },
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
